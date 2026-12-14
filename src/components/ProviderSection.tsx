@@ -122,6 +122,14 @@ export function ProviderSection({ p, now }: { p: ProviderStatus; now: number }) 
                 <ComponentRow key={c.id} c={c} showGroup />
               ))}
             </ul>
+            {p.focus.components.some((c) => c.informational) ? (
+              <p className="border-t border-line px-4 py-3 text-[12.5px] leading-relaxed text-muted sm:px-5">
+                {p.id === "cloudflare"
+                  ? "Re-routed means Cloudflare is serving that city from a nearby data centre. Instalify keeps working; pages may open a little slower. "
+                  : null}
+                Items marked this way are shown for information and do not change the status above.
+              </p>
+            ) : null}
           </Card>
 
           {p.maintenances.length ? (

@@ -17,6 +17,14 @@ export interface ComponentState {
   level: Level;
   /** Railway publishes a 90-day uptime per component; the others do not. */
   uptime?: string;
+  /** The provider's own word for the state when ours would mislead ("Re-routed"). */
+  label?: string;
+  /**
+   * Shown, but does not set the provider's status: a Cloudflare city whose
+   * traffic is being served from a nearby data centre, or a component flagged
+   * only by incidents about features Instalify does not use.
+   */
+  informational?: boolean;
 }
 
 export interface GroupState {
@@ -56,6 +64,8 @@ export interface Maintenance {
   url: string;
   affected: string[];
   relevant: boolean;
+  /** Listed, but does not set the provider's status (a re-routed Cloudflare city). */
+  informational?: boolean;
 }
 
 export interface HistoryDay {

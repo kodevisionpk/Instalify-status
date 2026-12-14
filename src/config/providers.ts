@@ -53,6 +53,15 @@ export interface StatuspageProvider extends BaseProvider {
   apiBase: string;
   /** Name for the components that sit in no group. */
   ungroupedName: string;
+  /**
+   * Cloudflare only. Its Statuspage feed reports a data centre that is not
+   * serving as "partial_outage", but its own page calls that "Re-routed": the
+   * city's visitors are served by the next nearest data centre and sites keep
+   * working. With this set, a city's state is shown in Cloudflare's words and
+   * never sets the provider's status. Instalify's own website check catches the
+   * case where the site really cannot be reached.
+   */
+  reroutingLocations?: boolean;
 }
 
 export interface IncidentIoProvider extends BaseProvider {
@@ -81,6 +90,7 @@ export const PROVIDERS: ProviderConfig[] = [
     pageUrl: "https://www.cloudflarestatus.com",
     apiBase: "https://www.cloudflarestatus.com/api/v2",
     ungroupedName: "Other services",
+    reroutingLocations: true,
     focusTitle: "Pakistan locations & services Instalify uses",
     focus: [
       /\/(Karachi|Lahore|Islamabad), Pakistan/,
@@ -99,6 +109,9 @@ export const PROVIDERS: ProviderConfig[] = [
         /\b(ENAM|WNAM|EEUR|WEUR|EMEA|North America|South America|Latin America|Europe|Africa|Oceania|Australia|Japan|Korea|China|Brazil|India|United States|Canada|Mexico)\b|\((?!KHI|LHE|ISB)[A-Z]{3}\)/,
       ours: /\b(Pakistan|Karachi|Lahore|Islamabad|KHI|LHE|ISB|Asia|global(ly)?|worldwide|all regions|multiple regions)\b/i,
     },
+    // Workers features Instalify's Workers do not use (frontend/wrangler.jsonc
+    // binds only R2, a Durable Object, Images and assets). Checked 2026-12-14.
+    unused: /\b(Queues?|Event Subscriptions?)\b/i,
   },
   {
     id: "railway",

@@ -40,6 +40,14 @@ Run: `npm run dev` (port **5200**). Typecheck: `npm run typecheck`.
   own headline. If a provider renames components, the focus list stops matching and
   the adapter falls back to the provider's headline (and logs a warning) — fix the
   list rather than removing the fallback.
+- **Cloudflare cities are never an outage** (`reroutingLocations`, 2026-12-14). Its
+  feed says `partial_outage` / `under_maintenance` for a city whose traffic is
+  served from a nearby data centre; cloudflarestatus.com itself calls that
+  "Re-routed". Those rows show Cloudflare's wording and are `informational`: they
+  do not set the provider status. Same for a focus component whose only open
+  incidents are ruled out (e.g. Workers flagged for Queues/Event Subscriptions).
+  Before this, the page read "outage" almost every day while Cloudflare showed
+  nothing wrong. Real unreachability is caught by the Instalify website check.
 - Times are Pakistan time, formatted from numeric parts (components/time.ts) so the
   server and browser print identical text.
 

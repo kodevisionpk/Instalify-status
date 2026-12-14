@@ -188,7 +188,7 @@ export function ComponentRow({ c, showGroup = false }: { c: ComponentState; show
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {c.uptime ? <span className="hidden text-[11.5px] tabular-nums text-muted sm:inline">{c.uptime}</span> : null}
-        <span className={`hidden text-[12px] font-medium sm:inline ${TONE[c.level].text}`}>{LEVEL_LABEL[c.level]}</span>
+        <span className={`hidden text-[12px] font-medium sm:inline ${TONE[c.level].text}`}>{c.label ?? LEVEL_LABEL[c.level]}</span>
         <StatusGlyph level={c.level} size="sm" />
       </div>
     </li>

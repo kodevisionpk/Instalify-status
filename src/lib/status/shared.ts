@@ -127,9 +127,9 @@ export function assembleProvider(config: ProviderConfig, parts: ProviderParts, n
   const focus = pickFocus(all, config.focus);
 
   const focusLevel = worst([
-    ...focus.map((c) => c.level),
+    ...focus.filter((c) => !c.informational).map((c) => c.level),
     ...parts.incidents.filter((i) => i.relevant).map((i) => i.level),
-    ...parts.maintenances.filter((m) => m.relevant && m.inProgress).map((): Level => "maintenance"),
+    ...parts.maintenances.filter((m) => m.relevant && m.inProgress && !m.informational).map((): Level => "maintenance"),
   ]);
   // A focus list that matches nothing means the provider renamed something.
   // Fall back to their own headline rather than claim a green we did not check.
