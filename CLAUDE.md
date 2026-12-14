@@ -48,6 +48,9 @@ Run: `npm run dev` (port **5200**). Typecheck: `npm run typecheck`.
   incidents are ruled out (e.g. Workers flagged for Queues/Event Subscriptions).
   Before this, the page read "outage" almost every day while Cloudflare showed
   nothing wrong. Real unreachability is caught by the Instalify website check.
+- **Railway groups by service, region inside** (since 2026-12): focus paths are
+  `Compute/Southeast Asia (Singapore)`, not the old `Southeast Asia (Singapore)/Compute`.
+  The build log line `railway: no focus component matched` means they changed it again.
 - Times are Pakistan time, formatted from numeric parts (components/time.ts) so the
   server and browser print identical text.
 

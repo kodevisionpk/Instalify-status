@@ -123,12 +123,17 @@ export const PROVIDERS: ProviderConfig[] = [
     pageUrl: "https://status.railway.com",
     apiUrl: "https://status.railway.com/api/status",
     focusTitle: "Singapore region, where Instalify runs",
+    // Since 2026-12 Railway groups by service, with one component per region
+    // inside ("Compute/Southeast Asia (Singapore)"); it used to be the other way
+    // round. Dashes are matched loosely because Railway has switched between
+    // "-" and "—" in these names before.
     focus: [
-      "Southeast Asia (Singapore)/Compute",
-      "Southeast Asia (Singapore)/Networking — Public",
-      "Southeast Asia (Singapore)/Networking — Private",
-      "Southeast Asia (Singapore)/Storage",
-      "Southeast Asia (Singapore)/Deployments",
+      /^Running Workloads\/Southeast Asia \(Singapore\)$/,
+      /^Compute\/Southeast Asia \(Singapore\)$/,
+      /^Networking [-–—] Public\/Southeast Asia \(Singapore\)$/,
+      /^Networking [-–—] Private\/Southeast Asia \(Singapore\)$/,
+      /^Storage\/Southeast Asia \(Singapore\)$/,
+      /^Builds (&|and) Deployments\/Southeast Asia \(Singapore\)$/,
     ],
   },
   {

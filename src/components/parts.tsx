@@ -172,12 +172,14 @@ export function HistoryStrip({ days, compact = false }: { days: HistoryDay[]; co
   );
 }
 
-// Supabase names each component after its region ("ap-southeast-1") inside a
-// service group ("Postgres"); out of its group the service is the useful name.
+// Supabase ("Postgres" › "ap-southeast-1") and Railway ("Compute" › "Southeast
+// Asia (Singapore)") name each component after its region inside a service
+// group; out of its group the service is the useful name.
 const REGION_CODE = /^[a-z]{2}-[a-z]+-\d$/;
+const REGION_NAME = /^(US|EU|Southeast Asia|Asia)\b[^,]* \([^)]*\)$/;
 
 export function ComponentRow({ c, showGroup = false }: { c: ComponentState; showGroup?: boolean }) {
-  const swap = showGroup && !!c.group && REGION_CODE.test(c.name);
+  const swap = showGroup && !!c.group && (REGION_CODE.test(c.name) || REGION_NAME.test(c.name));
   const title = swap ? c.group : c.name;
   const sub = swap ? c.name : showGroup ? c.group : null;
   return (
