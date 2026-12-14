@@ -64,6 +64,9 @@ If any of these move, update `focus` and the role/impact text in providers.ts.
 
 ## Deploying
 
+Repository: https://github.com/kodevisionpk/Instalify-status (moved from
+mflqp9/Instalify-status on 2026-12-14).
+
 Deploy on **Vercel** (not Cloudflare), so the status page stays up when the
 Cloudflare-hosted app is down. Root directory `Instalify-status`, no environment
 variables. Add the domain `status.instalify.app`; in Cloudflare DNS a CNAME
